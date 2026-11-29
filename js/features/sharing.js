@@ -5,7 +5,9 @@ import { openSheet } from '../ui/sheet.js';
 import { toast } from '../ui/toast.js';
 
 // 共有カレンダーの色の候補
-export const CAL_COLORS = ['#ff9f0a', '#bf5af2', '#ff375f', '#0fb5ae', '#5e5ce6', '#ac8e68'];
+// カレンダーの色の候補（予定の色と同じ 9 色: 青・緑・オレンジ・ピンク・紫・青緑・藍・茶・灰）
+export { EVENT_COLORS as CAL_COLORS } from '../core/colors.js';
+import { EVENT_COLORS as CAL_COLORS } from '../core/colors.js';
 
 const tsToDate = (t) => (t?.toDate ? t.toDate() : new Date(t));
 
