@@ -140,6 +140,16 @@ async function startCloud(fb, user) {
   store.ensureDefaultCalendar().catch((e) => console.error(e));
 }
 
+// ダブルタップでの拡大を防ぐ（予備）。ボタン以外の所を続けて 2 回タップした時、2 回目を無視する。
+// ボタン・入力欄は除く（月の ‹ › を素早く 2 回押すなどは、そのまま効く）
+let lastTouchEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  const interactive = e.target.closest?.('button, a, input, textarea, select, label, [role="button"]');
+  if (!interactive && now - lastTouchEnd < 350) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
+
 async function main() {
   navigator.storage?.persist?.().catch(() => {});
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

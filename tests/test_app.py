@@ -77,7 +77,15 @@ with Browser() as b:
                  and "maximum-scale=1" in b.js("document.querySelector('meta[name=viewport]').content"))
         ck.check("ダブルタップで拡大しない（touch-action: manipulation）",
                  b.js("getComputedStyle(document.body).touchAction") == "manipulation"
-                 and b.js("getComputedStyle(document.querySelector('.tab')).touchAction") == "manipulation")
+                 and b.js("getComputedStyle(document.querySelector('.tab')).touchAction") == "manipulation"
+                 and b.js("getComputedStyle(document.querySelector('#page-title')).touchAction") == "manipulation")
+        DBL = """(sel) => {
+          const el = document.querySelector(sel);
+          const mk = () => new TouchEvent('touchend', {bubbles: true, cancelable: true, changedTouches: [new Touch({identifier: 1, target: el, clientX: 10, clientY: 10})]});
+          el.dispatchEvent(mk()); const second = mk(); el.dispatchEvent(second); return second.defaultPrevented;
+        }"""
+        ck.check("ボタン以外（見出しの横など）を素早く 2 回タップしても拡大しない", b.js(f"({DBL})('#page-title')") is True)
+        ck.check("ボタンを素早く 2 回タップした時は、2 回とも効く", b.js(f"({DBL})('.tab')") is False)
 
     with ck.step("今日画面"):
         ck.check("今日画面に予定が出る", "架空の会議" in b.js("document.body.innerText"))
