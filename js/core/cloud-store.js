@@ -313,6 +313,15 @@ export class CloudStore {
     return this.cals.get(cid) || null;
   }
 
+  // 画面に出すカレンダー名。他の人のカレンダーは持ち主の名前を付ける（例: マイカレンダー（ゆうな））
+  calendarLabel(cal) {
+    if (typeof cal === 'string') cal = this.cals.get(cal);
+    if (!cal) return '';
+    if (!cal.owner || cal.owner === this.uid) return cal.name;
+    const owner = cal.names?.[cal.owner];
+    return owner ? `${cal.name}（${owner}）` : cal.name;
+  }
+
   roleIn(cid) {
     return this.cals.get(cid)?.roles?.[this.uid] || null;
   }

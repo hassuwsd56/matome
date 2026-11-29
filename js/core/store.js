@@ -71,6 +71,7 @@ export class Store {
   calendar() { return null; }
   canEdit() { return true; }
   defaultCalendarId() { return ''; }
+  calendarLabel() { return ''; }
 
   snapshot() {
     return JSON.parse(JSON.stringify(this.data));

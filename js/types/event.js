@@ -41,7 +41,7 @@ export default {
         if (!store.isCloud) return [];
         const opts = store.calendars()
           .filter((c) => ['owner', 'editor'].includes(store.roleIn(c.id)) || c.id === item?.calendarId)
-          .map((c) => ({ value: c.id, label: c.name }));
+          .map((c) => ({ value: c.id, label: store.calendarLabel(c) }));
         // マイカレンダーがまだ作られていない時（初回・電波なし）は、仮の選択肢を出す
         if (!store.defaultCalendarId()) opts.unshift({ value: '', label: 'マイカレンダー' });
         return opts;

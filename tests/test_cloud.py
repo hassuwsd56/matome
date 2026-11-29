@@ -213,7 +213,7 @@ try:
         ck.check("確認にカレンダー名と権限が出る", "テスト共有" in text(bb) and "編集できる" in text(bb))
         bb.tap_el("#join-ok", settle=1.0)
         ck.check("参加できる", wait_for(bb, "document.body.innerText.includes('参加しました') || location.hash === '#/calendar'"))
-        add_event(bb, "花子が共有に入れた予定", "テスト共有")
+        add_event(bb, "花子が共有に入れた予定", "テスト共有（テスト太郎）")
         ck.check("参加した人が共有カレンダーに入れた予定が、オーナーに出る", wait_for(a1, "location.hash = '#/today'; document.body.innerText.includes('花子が共有に入れた予定')"))
         row = a1.js("[...document.querySelectorAll('.row')].find(r => r.textContent.includes('花子が共有に入れた予定'))?.innerText || ''")
         ck.check("一覧にカレンダー名と、入れた人の名前が出る", "テスト共有" in row and "テスト花子" in row, row)
@@ -229,6 +229,10 @@ try:
         ck.check("招待前からあった予定（ログイン前の予定・iPhoneで追加した予定）が見える",
                  wait_for(bb, "location.hash = '#/today'; document.body.innerText.includes('ログイン前の予定') && document.body.innerText.includes('iPhoneで追加した予定')"))
         add_event(a1, "太郎のマイカレンダーの予定")
+        bb.js("location.hash = '#/calendar'"); bb.pump(0.8)
+        bchips = bb.js("[...document.querySelectorAll('.cal-chips .chip')].map(e => e.textContent)")
+        ck.check("他の人のカレンダーは持ち主の名前つきで出る（同じ名前でも見分けられる）",
+                 "マイカレンダー（テスト太郎）" in bchips and "テスト共有（テスト太郎）" in bchips and "マイカレンダー" in bchips, bchips)
 
     with ck.step("招待リンクで参加（見るだけ）"):
         cc.open(local(url_view))
@@ -247,7 +251,7 @@ try:
         cc.tap_el(".sheet-header .link-btn", settle=0.5)
         cc.tap_el("#fab", settle=0.7)
         opts = cc.js("[...(document.getElementById('f-calendarId')?.options || [])].map(o => o.textContent)")
-        ck.check("見るだけのカレンダーは、予定の追加先に出ない", "テスト共有" not in (opts or []), opts)
+        ck.check("見るだけのカレンダーは、予定の追加先に出ない", not any("テスト共有" in o for o in (opts or [])), opts)
         cc.tap_el(".sheet-header .link-btn", settle=0.5)
 
     with ck.step("カレンダーの切り替え"):

@@ -21,7 +21,7 @@ export function sharingCard(ctx) {
           h('button', { type: 'button', class: 'row', dataset: { cal: c.id }, onclick: () => openCalendarSheet(ctx, c.id) },
             h('span', { class: 'type-dot', style: `background:${c.color}` }),
             h('div', { class: 'row-main' },
-              h('div', { class: 'row-title' }, c.name),
+              h('div', { class: 'row-title' }, store.calendarLabel(c)),
               h('div', { class: 'row-sub' }, `${c.memberIds.length > 1 ? `${c.memberIds.length}人で共有中` : '自分だけ'}・${ROLE_LABEL[store.roleIn(c.id)] || ''}`)),
             h('span', { class: 'chev' }, '›'))))
       : null,
@@ -85,7 +85,7 @@ export function openCalendarSheet(ctx, cid) {
   const store = ctx.store;
   let lastLink = null;
   const close = openSheet({
-    title: store.calendar(cid)?.name || 'カレンダー',
+    title: store.calendarLabel(cid) || 'カレンダー',
     className: 'cal-sheet',
     build: (body, close) => {
       const render = () => {

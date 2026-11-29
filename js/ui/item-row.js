@@ -12,7 +12,7 @@ export function itemRow(item, ctx, opts = {}) {
   const cal = item.calendarId ? ctx.store.calendar?.(item.calendarId) : null;
   // 共有しているカレンダーなら、入れた人の名前も出す
   const by = type.createdByName?.(item, ctx.store);
-  if (cal) info.sub = [cal.name, by, info.sub].filter(Boolean).join('・');
+  if (cal) info.sub = [ctx.store.calendarLabel(cal), by, info.sub].filter(Boolean).join('・');
 
   const lead = type.checkable
     ? h('button', {

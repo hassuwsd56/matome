@@ -127,7 +127,7 @@ export default {
       chips = h('div', { class: 'cal-bar' },
         h('div', { class: 'cal-chips' },
           chip('all', 'すべて'),
-          cals.map((c) => chip(c.id, c.name, c.color)),
+          cals.map((c) => chip(c.id, store.calendarLabel(c), c.color)),
           h('button', { type: 'button', class: 'chip add', id: 'chip-create', onclick: () => openCreateSheet(ctx) }, '＋ 作成')),
         cur ? h('div', { class: 'cal-info' },
           h('span', null, `${cur.memberIds.length > 1 ? `${cur.memberIds.length}人で共有中` : '自分だけ'}・${{ owner: 'オーナー', editor: '編集できる', viewer: '見るだけ' }[store.roleIn(cur.id)] || ''}`),
