@@ -72,6 +72,13 @@ with Browser() as b:
     b.open(base + "index.html#/today", seed=SEED)
 
     # ---------- 既存機能（回帰） ----------
+    with ck.step("拡大の防止"):
+        ck.check("画面の拡大を止める設定（viewport）", "user-scalable=no" in b.js("document.querySelector('meta[name=viewport]').content")
+                 and "maximum-scale=1" in b.js("document.querySelector('meta[name=viewport]').content"))
+        ck.check("ダブルタップで拡大しない（touch-action: manipulation）",
+                 b.js("getComputedStyle(document.body).touchAction") == "manipulation"
+                 and b.js("getComputedStyle(document.querySelector('.tab')).touchAction") == "manipulation")
+
     with ck.step("今日画面"):
         ck.check("今日画面に予定が出る", "架空の会議" in b.js("document.body.innerText"))
         ck.check("タブが3つ（今日・カレンダー・設定）で、メモのタブはない",
